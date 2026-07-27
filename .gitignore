@@ -1,0 +1,36 @@
+﻿# Virtual Environment
+venv/
+.venv/
+env/
+
+# API Keys - NEVER push this!
+.env
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# PyCharm IDE files
+.idea/
+*.iml
+
+# Generated Data
+data/processed/chroma_db/
+logs/*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# Test Coverage
+.coverage
+htmlcov/
+.pytest_cache/

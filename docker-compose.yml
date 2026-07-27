@@ -1,0 +1,31 @@
+﻿# docker-compose.yml
+# Author: Pranav Tyagi
+# Orchestrates multi-service setup with one command
+
+version: '3.8'
+
+services:
+  # FastAPI REST backend
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    env_file:
+      - .env
+    command: python main.py
+
+  # Streamlit frontend UI
+  ui:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    env_file:
+      - .env
+    command: streamlit run src/ui/streamlit_app.py --server.address=0.0.0.0
+    depends_on:
+      - api
